@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős 332. Alternate gaps and recurring differences"
+  description: >-
+    A set of natural numbers has syndetic recurring differences if and
+    only if it contains an increasing sequence whose alternate gaps
+    are unbounded, change by bounded steps and return to a bounded
+    range arbitrarily late. For every set, the least common bound for
+    the steps and the returns equals the shortest integer window length
+    guaranteed to contain a recurring difference. The intervening
+    gaps in the chosen sequence are free. The first theorem supplies a
+    sufficient condition in the form asked for in Formal Conjectures.
+    The second proves the pointwise equivalence at each window length.
+  authors: ["Javi Lopez"]
+  responsible_maintainers: ["Javi Lopez"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B05", "05D10"]
+
+sources:
+  - title: "Alternate gaps and recurring differences"
+    authors: ["Javi Lopez"]
+    type: "other"
+    relationship: "formalizes"
+    id: "https://github.com/Javilop/erdos-332-syndetic-completeness/blob/61b8e6b11b33fe6074773542a3b051d572d4c456/ALTERNATE.pdf"
+    location: "Section 1, Theorem 1, pages 1–2"
+    note: >-
+      The comparison covers the sufficient condition and its converse at
+      the same constant. The optional delays, one-sided refinement and
+      later sections on causal colouring and memory are outside the two
+      compared statements.
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors: ["Paul Erdős", "Ronald L. Graham"]
+    type: "book"
+    relationship: "background"
+    id: "https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf"
+    location: "Page 50"
+    note: >-
+      The authors ask how far the positive density hypothesis can be
+      weakened. Their further question on intersections is distinct
+      from the single-set statement here.
+
+related_formalizations:
+  - id: "https://github.com/Javilop/erdos-332-syndetic-completeness/tree/61b8e6b11b33fe6074773542a3b051d572d4c456"
+    relationship: "adapts"
+    note: >-
+      This is a reduced development of our own first proofs in
+      Criterion, Staircase332, Excursions332 and Answer332. It preserves
+      the two theorem signatures. It removes the unrelated topology,
+      finite square test, examples and other applications, supplies
+      public module exports, a separate challenge and an expanded audit.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean"
+    relationship: "adapts"
+    note: >-
+      The catalogue supplies D_A, HasBoundedGaps and the signature of
+      erdos_332. We fill the proposed answer and supply the proof. The
+      separate progression variant is outside this comparison.
+  - id: "https://github.com/Javilop/erdos-332-gap-threshold/tree/8008454027bb95e3115d3cf30064e66bf0885f4a"
+    relationship: "adapts"
+    note: >-
+      We reuse build and verification infrastructure. That development
+      concerns bounded rises of consecutive gaps of the entire enumeration
+      and the limits of varying the rise control. Here one may select a
+      subsequence and use only alternate gaps. The present theorem applies
+      to all sets and proves a sharp converse without the rise hypothesis.
+      Neither proof imports the other.
+
+status:
+  scope: >-
+    A proposed answer for every subset of the natural numbers, including
+    finite sets, plus a sharp equivalence at each natural number C. Both
+    sides of the latter fail for C equal to zero. The isolated Challenge
+    has the two target placeholders. Neither occurs in the proof closure.
+    Mathematical acceptance as an answer to the open-ended question
+    remains for human judgment.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos332.erdos_332"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos332.sharp_answer"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex (Astra)"
+      tool_setup: >-
+        Developed the argument, wrote the manuscript and Lean proofs,
+        isolated the comparison and checked the correspondence to the
+        catalogue. Performed local export, comparison and mutation tests.
+  notes: >-
+    Javi Lopez directed the project. Er Magnific acknowledges Magnific's
+    support for computation.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (Astra)"]
+  notes: >-
+    Both targets passed local comparison. Six independently altered
+    challenge files failed comparison. Nine axiom reports use only
+    the ordinary classical axioms of Lean. These are internal checks.
+
+fidelity:
+  divergences: >-
+    The proposed answer is an existential condition on one subsequence.
+    The signed difference convention and interval endpoints agree with
+    the catalogue. The converse and exact fixed-bound equivalence
+    strengthen the requested implication. No claim about the official
+    open status is part of the proof.
+
+alignment:
+  namespace: "Erdos332"
+  statements:
+    - source: "Erdős 332, proposed sufficient condition"
+      lean: "Erdos332.erdos_332"
+      module: "Solution"
+      status: "proved"
+    - source: "Alternate gaps and recurring differences, Theorem 1"
+      lean: "Erdos332.sharp_answer"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  We thank the authors of Formal Conjectures and Mathlib. The original
+  questions of Erdős and Graham motivate the choice of a condition on
+  the elements of the input set.
