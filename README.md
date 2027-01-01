@@ -1,6 +1,8 @@
 # Alternate gaps and recurring differences
 
-Javi Lopez · Er Magnific · 27 December 2026
+Javi Lopez · 27 December 2026
+
+The project name *Er Magnific* acknowledges Magnific’s support for computation.
 
 Mathematics, Lean proofs and documentation developed with OpenAI Codex (Astra).
 
